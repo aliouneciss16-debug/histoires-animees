@@ -48,6 +48,7 @@ def eye(f, x, y, look=(0, 0), wide=1.0, lid=0.0):
 
 
 def kofi(c, ox, gy, s=0.85, fx=1, ph=0.0, mode="stand", look=(0, 0), mouth=0.0, wide=1.0, crouch=0, belly=0.0, grab=None, sweat=False, tilt=0):
+    if gy > 1200: c.ell(ox, gy + 6, 170 * s, 22 * s, (150, 126, 102), ol=0)
     f = Fig(c, ox, gy, s, fx); hip = -340 + crouch
     if mode == "run": sw, lift = 1.0, 70
     elif mode == "walk": sw, lift = 0.55, 38
@@ -78,7 +79,7 @@ def kofi(c, ox, gy, s=0.85, fx=1, ph=0.0, mode="stand", look=(0, 0), mouth=0.0, 
     if sweat: f.poly([(hx + 100, hy - 70), (hx + 118, hy - 30), (hx + 100, hy - 12), (hx + 82, hy - 30)], (120, 200, 255), ol=5)
     for side in (-1, 1):
         sp = (side * 100, sh + 30)
-        if mode == "run": ph2 = ph + (math.pi if side > 0 else 0); hand = (side * 90 + math.sin(ph2) * 170, sh + 130 - 60 * abs(math.cos(ph2)))
+        if mode == "run": ph2 = ph + (math.pi if side > 0 else 0); hand = (70 + math.sin(ph2) * 120, sh + 120 - 70 * abs(math.cos(ph2)))
         elif mode in ("walk", "tip"): ph2 = ph + (math.pi if side > 0 else 0); hand = (side * 70 + math.sin(ph2) * 90 * max(sw, .4), sh + 190 - abs(math.cos(ph2)) * 40 * sw)
         elif mode == "sit": hand = (side * 120, sh - 60)
         else: hand = (side * 105, sh + 235)
@@ -90,6 +91,7 @@ def kofi(c, ox, gy, s=0.85, fx=1, ph=0.0, mode="stand", look=(0, 0), mouth=0.0, 
 
 
 def ama(c, ox, gy, s=0.9, fx=1, mouth=0.0, mode="hips", pot=False, lid=0.5, bob=0.0):
+    if gy > 1200: c.ell(ox, gy + 6, 230 * s, 26 * s, (150, 126, 102), ol=0)
     f = Fig(c, ox, gy + bob, s, fx)
     for side in (-1, 1): f.ell(side * 70, -30, 50, 24, (46, 36, 30), ol=7)
     for side in (-1, 1): f.limb([(side * 70, -250), (side * 70, -40)], 62, AMA_SKIN)
@@ -124,6 +126,7 @@ def ama(c, ox, gy, s=0.9, fx=1, mouth=0.0, mode="hips", pot=False, lid=0.5, bob=
 
 
 def chicken(c, ox, gy, s=1.0, fx=1, ph=0.0, peck=0.0, beak=0.0, only_head=False):
+    if gy > 1200 and not only_head: c.ell(ox, gy + 4, 90 * s, 14 * s, (150, 126, 102), ol=0)
     f = Fig(c, ox, gy, s, fx)
     if only_head:
         f.ell(0, -60, 44, 44, WHITE); f.poly([(-18, -98), (0, -140), (18, -98)], (225, 50, 40), ol=6); f.poly([(34, -62), (86, -70 + beak * 12), (34, -40)], (250, 165, 30), ol=6)
@@ -246,19 +249,19 @@ def frame(t):
         kx = lerp(1250, 600, t / 3.0) if t < 3.0 else 600
         tip = "tip" if t < 3.0 else "stand"
         hand = (-135, -200) if (3.0 <= t < 3.7) else None
-        k = kofi(c, kx, gy + 30, s=0.9, fx=-1, ph=ph * 0.6, mode=tip, crouch=60 if t < 3.0 else 20, look=(-1, 0) if t < 3.8 else (math.sin(t * 3), 0), mouth=mouth_for([1], t),
+        k = kofi(c, kx, gy + 50, s=1.15, fx=-1, ph=ph * 0.6, mode=tip, crouch=60 if t < 3.0 else 20, look=(-1, 0) if t < 3.8 else (math.sin(t * 3), 0), mouth=mouth_for([1], t),
                  grab=(-170, -215) if hand else ((140, -330) if grabbed else None))
-        if not grabbed: chicken(c, 330, gy + 30, 1.3, 1, ph=0, peck=0.5 + 0.5 * math.sin(t * 7), beak=0)
+        if not grabbed: chicken(c, 330, gy + 50, 1.7, 1, ph=0, peck=0.5 + 0.5 * math.sin(t * 7), beak=0)
         else:
             hp = k.p(*((-170, -215) if t < 3.7 else (140, -330)))
-            chicken(c, hp[0] + (0 if t < 3.7 else -60), hp[1] + 80, 0.8, -1, ph=t * 20, beak=0.6)
+            chicken(c, hp[0] + (0 if t < 3.7 else -60), hp[1] + 90, 1.0, -1, ph=t * 20, beak=0.6)
         if t < 2.0:
             d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     elif t < 12:                                             # SCENE 2
         off = (t - 6) * 160
         sky(c, off); houses(c, off, gy); ground(c, gy)
         x = lerp(220, 860, (t - 6) / 6)
-        kofi(c, x, gy + 30, s=0.9, fx=1, ph=t * 6, mode="walk", belly=0.5 + 0.5 * math.sin(t * 14), look=(1, 0) if t < 9 else (1, math.sin(t * 5) * 0.5), mouth=0.0)
+        kofi(c, x, gy + 50 - 12 * abs(math.sin(t * 6)), s=1.2, fx=1, ph=t * 6, mode="walk", belly=0.5 + 0.5 * math.sin(t * 14), look=(1, 0) if t < 9 else (1, math.sin(t * 5) * 0.5), mouth=0.0)
     elif t < 18:                                             # SCENE 3
         sky(c, 80); houses(c, 80, gy); ground(c, gy)
         a_in = min(1, (t - 12.2) / 0.5) if t >= 12.2 else 0
@@ -269,15 +272,22 @@ def frame(t):
     elif t < 24:                                             # SCENE 4
         off = (t - 18) * 700
         sky(c, off); houses(c, off, gy); ground(c, gy)
-        kofi(c, 620, gy + 40, s=0.9, fx=1, ph=t * 13, mode="run", look=(-1, 0), wide=1.3, sweat=True, mouth=0.4 + 0.3 * math.sin(t * 15))
-        chicken(c, 230 + 40 * math.sin(t * 5), gy + 40, 1.5, 1, ph=t * 26, peck=0, beak=0.8)
+        kofi(c, 700, gy + 60 - 22 * abs(math.sin(t * 13)), s=1.2, fx=1, ph=t * 13, mode="run", look=(-1, 0), wide=1.3, sweat=True, mouth=0.4 + 0.3 * math.sin(t * 15))
+        chicken(c, 200 + 40 * math.sin(t * 5), gy + 60 - 16 * abs(math.sin(t * 26)), 1.9, 1, ph=t * 26, peck=0, beak=0.8)
         for k2 in range(5): c.ell(120 - ((t * 400 + k2 * 90) % 300), gy + 30, 24, 14, (222, 200, 170), ol=0)
     else:                                                    # SCENE 5
         sky(c, 0); houses(c, 0, gy); ground(c, gy); tree(c, 640, gy + 20, 1.0)
-        kofi(c, 690, gy - 640, s=0.7, fx=-1, mode="sit", look=(-0.5, 1), wide=1.3, sweat=True, mouth=0.0)
-        ama(c, 330, gy + 150, s=0.95, fx=1, mouth=mouth_for([6], t), mode="hips", pot=True, lid=0.35)
-        chicken(c, 860, gy + 120, 1.6, -1, ph=0, peck=0.3 + 0.3 * math.sin(t * 6), beak=0)
+        kofi(c, 690, gy - 640, s=0.85, fx=-1, mode="sit", look=(-0.5, 1), wide=1.3, sweat=True, mouth=0.0)
+        ama(c, 330, gy + 170, s=1.1, fx=1, mouth=mouth_for([6], t), mode="hips", pot=True, lid=0.35)
+        chicken(c, 850, gy + 140, 1.9, -1, ph=0, peck=0.3 + 0.3 * math.sin(t * 6), beak=0)
     im = c.im.resize((W, H), Image.LANCZOS)
+    st, en = next((a, b) for a, b in ((0, 6), (6, 12), (12, 18), (18, 24), (24, 30)) if a <= t < b) if t < 30 else (24, 30)
+    z = 1.0 + 0.07 * (t - st) / (en - st); cw, ch = W / z, H / z
+    im = im.crop((int(540 - cw / 2), int(1000 - ch * 0.52), int(540 + cw / 2), int(1000 + ch * 0.48))).resize((W, H), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W]; vig = 1 - 0.22 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / 2
+    a = a * vig[..., None] + np.random.RandomState(int(t * 30)).randn(H, W, 1) * 5
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(im)
     if t < 2.2:
         f = ImageFont.truetype(ANTON, 118); d.text((W // 2, 250), "THE CHICKEN THIEF", font=f, fill=YEL, anchor="mm", stroke_width=12, stroke_fill=(30, 20, 10))
