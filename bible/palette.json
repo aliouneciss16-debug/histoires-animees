@@ -1,0 +1,73 @@
+{
+ "kofi": {
+  "role": "The Trouble Maker",
+  "age": 22,
+  "palette": {
+   "skin": "#bd6621",
+   "hair": "#140a04",
+   "chemise": "#44a337",
+   "t-shirt": "#fefefd",
+   "pantalon": "#754c23",
+   "sandales": "#2f1a0c",
+   "bracelet": "#2aa6a0"
+  },
+  "proportions": "4.3 têtes · mince, un peu dégingandé"
+ },
+ "ama": {
+  "role": "The Neighborhood Detective",
+  "age": 48,
+  "palette": {
+   "skin": "#9a4a22",
+   "foulard": "#8a4a9e",
+   "robe": "#fdc708",
+   "fleurs": "#b7609e",
+   "centre fleur": "#ffd93a",
+   "créoles": "#f0b400",
+   "sandales": "#2f1a0c"
+  },
+  "proportions": "3.9 têtes · forte, imposante"
+ },
+ "tunde": {
+  "role": "The Clever Teenager",
+  "age": 16,
+  "palette": {
+   "skin": "#d57529",
+   "hair": "#050302",
+   "t-shirt": "#156ec8",
+   "bande": "#cfe3f5",
+   "short": "#3a393d",
+   "chaussettes": "#ffffff",
+   "baskets": "#2f6fd0"
+  },
+  "proportions": "4.5 têtes · adolescent élancé"
+ },
+ "baba": {
+  "role": "The Shopkeeper",
+  "age": 55,
+  "palette": {
+   "skin": "#b36325",
+   "casquette": "#fdd99d",
+   "chemise rayée": "#8fa9d6",
+   "rayure claire": "#f9edd2",
+   "tablier": "#fee8c4",
+   "pantalon": "#8a6130",
+   "moustache": "#1c1e21",
+   "sandales": "#3a2a1c"
+  },
+  "proportions": "4.6 têtes · carrure moyenne"
+ },
+ "zara": {
+  "role": "The Sensible Neighbor",
+  "age": 24,
+  "palette": {
+   "skin": "#b14920",
+   "tresses": "#0b1a1e",
+   "reflet tresses": "#1f5560",
+   "haut": "#fb6b0e",
+   "jupe": "#2b2a36",
+   "créoles": "#f0b400",
+   "ballerines": "#202d43"
+  },
+  "proportions": "5.3 têtes · grande et élancée"
+ }
+}
