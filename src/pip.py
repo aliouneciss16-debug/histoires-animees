@@ -75,4 +75,4 @@ async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); pg = await b.new_page(viewport={"width": 2340, "height": 1180})
         await pg.goto("file://" + str(OUT / "pip.svg")); await pg.screenshot(path=str(OUT / "pip.png")); await b.close()
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())
