@@ -48,10 +48,10 @@ def plan(durs):
 
 
 def kb(i, z0, z1, pan, u):
-    im = load(i); w, h = im.size; z = z0 + (z1 - z0) * u; vw = w / z; vh = vw / (W / H)
+    im = load(i); w, h = im.size; u = u * u * (3 - 2 * u); z = z0 + (z1 - z0) * u; vw = w / z; vh = vw / (W / H)
     cx = w / 2 + pan[0] * (w - vw) * (u - 0.5); cy = h / 2 + pan[1] * (h - vh) * (u - 0.5)
     x0 = min(max(cx - vw / 2, 0), w - vw); y0 = min(max(cy - vh / 2, 0), h - vh)
-    return im.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((W, H), Image.LANCZOS)
+    return im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + vw, y0 + vh))
 
 
 def caption(im, text, col):
