@@ -101,11 +101,21 @@ def frame(t):
     return im
 
 
+IDS = {(0,0):"01",(1,0):"02",(2,0):"03",(3,0):"04",(3,1):"04b",(4,0):"05",(5,0):"06",(6,0):"07",(7,0):"08",(8,0):"09",(8,1):"10",(9,0):"11",(10,0):"13",(10,1):"14",(11,0):"15"}
+AUD = Path("/home/claude/aud")
+
+
 def tts():
     from piper import PiperVoice, SynthesisConfig
     vs = {}; durs = {}
     for si, s in enumerate(SCENES):
         for li, (sp, txt) in enumerate(s[1]):
+            ext = AUD / (IDS[(si, li)] + ".wav")
+            if ext.exists():
+                af = f"aresample={SR},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-18:TP=-2:LRA=7"
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ext), "-af", af, "-ac", "1", "-ar", str(SR), f"/tmp/pa_{si}_{li}.wav"], check=True)
+                with wave.open(f"/tmp/pa_{si}_{li}.wav") as w: durs[(si, li)] = w.getnframes() / w.getframerate()
+                print("voix Ben", IDS[(si, li)]); continue
             v = V[sp]
             if v["model"] not in vs: vs[v["model"]] = PiperVoice.load(v["model"])
             raw = f"/tmp/pa_raw_{si}_{li}.wav"
