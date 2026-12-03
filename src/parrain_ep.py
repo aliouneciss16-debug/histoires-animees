@@ -34,7 +34,7 @@ SCENES = [
  (12, [("T", "C'était pour le wifi, patron !"), ("P", "Le wifi, ENCORE ?!")], 1.0, 1.15, (0.5, 0.5), [("S", 0, "whoosh", .4), (1, 0.0, "slam", .8), (1, 0.1, "roar", .35)]),
  (5, [("N", "Demain, Léo se réveille dans")], 1.7, 1.35, (0.55, 0.55), [("S", 0, "swish", .4), ("S", 0.5, "thunder", .25)]),
 ]
-GAP = 0.08; TAIL = 0.28; XF = 0.20
+GAP = 0.04; TAIL = 0.14; XF = 0.20
 _imgs = {}
 
 
@@ -112,14 +112,14 @@ def tts():
         for li, (sp, txt) in enumerate(s[1]):
             ext = AUD / (IDS[(si, li)] + ".wav")
             if ext.exists():
-                af = f"aresample={SR},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-18:TP=-2:LRA=7"
+                af = f"atempo=1.18,aresample={SR},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-18:TP=-2:LRA=7"
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ext), "-af", af, "-ac", "1", "-ar", str(SR), f"/tmp/pa_{si}_{li}.wav"], check=True)
                 with wave.open(f"/tmp/pa_{si}_{li}.wav") as w: durs[(si, li)] = w.getnframes() / w.getframerate()
                 print("voix Ben", IDS[(si, li)]); continue
             v = V[sp]
             if v["model"] not in vs: vs[v["model"]] = PiperVoice.load(v["model"])
             raw = f"/tmp/pa_raw_{si}_{li}.wav"
-            with wave.open(raw, "wb") as w: vs[v["model"]].synthesize_wav(txt, w, syn_config=SynthesisConfig(speaker_id=v["sid"], length_scale=v["ls"]))
+            with wave.open(raw, "wb") as w: vs[v["model"]].synthesize_wav(txt, w, syn_config=SynthesisConfig(speaker_id=v["sid"], length_scale=v["ls"] * 0.85))
             with wave.open(raw) as w: sr0 = w.getframerate()
             p = v["pitch"]; af = f"asetrate={int(sr0 * p)},aresample={SR},atempo={1 / p:.4f}," if abs(p - 1) > .01 else f"aresample={SR},"
             af += "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
