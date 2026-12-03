@@ -21,8 +21,8 @@ SFXF = {"whoosh": "sfx-kit/whooshes/whoosh-fast-medium.wav", "swish": "sfx-kit/w
         "pop": "sfx-kit/pops/pop-large-out.wav", "sparkle": "sfx-kit/shimmers/shimmer-short-sparkle.wav", "rain": "plinkfx/nature/rain-burst-1.wav", "thunder": "sfx-kit/cinematic-hits/cinematic-thunder-big.wav", "slam": "sfx-kit/cinematic-hits/cinematic-slam-big.wav", "clock": "sfx-kit/time/time-clock.wav", "beep": "plinkfx/alert/beep-1.wav", "scratch": "soundkit/sfx/vinyl-scratch.wav", "riser": "soundkit/sfx/glassy-tension-riser.wav"}
 # scène: (image, lignes[(voix,texte)], zoom0, zoom1, pan, sfx[(ancre('S' ou n° de ligne), dt, nom, vol)])
 SCENES = [
- (1, [("P", "Un million a disparu. Dix secondes.")], 2.0, 1.7, (0.10, 0.10), [("S", 0, "slam", .9), (0, 0.9, "impact", .6)]),
- (9, [("L", "Attends... pourquoi je porte un costume ?")], 1.9, 1.5, (0.47, 0.47), [("S", 0, "swish", .4)]),
+ (10, [("P", "Un million a disparu. Dix secondes.")], 1.0, 1.12, (0.5, 0.5), [("S", 0, "slam", .9), (0, 0.9, "impact", .6)]),
+ (11, [("L", "Attends... pourquoi je porte un costume ?")], 1.0, 1.12, (0.5, 0.5), [("S", 0, "swish", .4)]),
  (1, [("N", "Jour 2. Léo s'est réveillé à la table du Parrain.")], 1.1, 1.1, (0.95, 0.05), [("S", 0, "whoosh", .5), ("S", 0.5, "clock", .15)]),
  (4, [("L", "Il y a le wifi ici ?"), ("P", "Quoi... wifi ?")], 1.0, 1.12, (0, 0), [("S", 0, "swish", .4), (1, 0.3, "scratch", .8)]),
  (3, [("N", "Vinnie, le comptable. Il transpire... mais ses chaussures sont sèches.")], 1.9, 1.5, (0.5, 0.5), [("S", 0, "whoosh", .4), (0, 1.5, "ding", .35)]),
@@ -31,7 +31,7 @@ SCENES = [
  (6, [("N", "Au fond de la ruelle, sous la pluie : le sac. Vide.")], 1.7, 1.2, (0.7, 0.7), [("S", 0, "rain", .8), ("S", 1.2, "rain", .8), ("S", 2.4, "rain", .8), (0, 1.8, "thunder", .6)]),
  (7, [("N", "Qui a menti ? Écris le nom du voleur en commentaire !"), ("N", "Trois... deux... un.")], 1.7, 1.4, (0.55, 0.55), [("S", 0, "swish", .4), (1, 0.0, "beep", .8), (1, 0.62, "beep", .8), (1, 1.24, "beep", 1.0), (0, 0.0, "riser", .35)]),
  (8, [("L", "C'est toi, Tony !")], 1.9, 1.5, (0.28, 0.28), [("S", 0, "impact", .8), ("S", 0, "whoosh", .5)]),
- (2, [("T", "C'était pour le wifi, patron !"), ("P", "Le wifi, ENCORE ?!")], 1.9, 1.3, (0.42, 0.42), [("S", 0, "whoosh", .4), (1, 0.0, "slam", .8), (1, 0.1, "roar", .35)]),
+ (12, [("T", "C'était pour le wifi, patron !"), ("P", "Le wifi, ENCORE ?!")], 1.0, 1.15, (0.5, 0.5), [("S", 0, "whoosh", .4), (1, 0.0, "slam", .8), (1, 0.1, "roar", .35)]),
  (5, [("N", "Demain, Léo se réveille dans")], 1.7, 1.35, (0.55, 0.55), [("S", 0, "swish", .4), ("S", 0.5, "thunder", .25)]),
 ]
 GAP = 0.08; TAIL = 0.28; XF = 0.20
