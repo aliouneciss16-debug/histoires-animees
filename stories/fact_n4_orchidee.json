@@ -1,0 +1,201 @@
+{
+ "channel": "Mini Agronome",
+ "voice": "ff_siwis",
+ "speed": 0.98,
+ "title_yt": "Une seule orchidée peut faire des millions de graines ! #shorts",
+ "description": "Les graines d'orchidées sont minuscules comme de la poussière et n'ont presque aucune réserve : elles ont besoin d'un champignon pour germer.",
+ "scenes": [
+  {
+   "text": "Une orchidée peut produire des millions de graines.",
+   "caption": "Des millions de graines",
+   "visual": "bignum",
+   "bg": [
+    [
+     255,
+     214,
+     230
+    ],
+    [
+     200,
+     150,
+     210
+    ]
+   ],
+   "num": {
+    "to": 3000000,
+    "suffix": "graines, dans une seule capsule",
+    "emoji": "🌸"
+   }
+  },
+  {
+   "text": "Mais elles sont si petites qu'on dirait de la poussière.",
+   "caption": "Fines comme de la poussière",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     214,
+     230
+    ],
+    [
+     200,
+     150,
+     210
+    ]
+   ],
+   "emojis": [
+    [
+     "🔍",
+     540,
+     560,
+     520,
+     0.1
+    ],
+    [
+     "✨",
+     300,
+     420,
+     160,
+     0.4
+    ],
+    [
+     "✨",
+     780,
+     380,
+     120,
+     0.6
+    ],
+    [
+     "✨",
+     700,
+     760,
+     140,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Elles n'ont presque aucune réserve pour démarrer.",
+   "caption": "Presque aucune réserve",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     214,
+     230
+    ],
+    [
+     200,
+     150,
+     210
+    ]
+   ],
+   "emojis": [
+    [
+     "🪫",
+     540,
+     560,
+     460,
+     0.1
+    ],
+    [
+     "😰",
+     540,
+     1000,
+     200,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Pour germer, elles doivent s'associer à un champignon, qui les nourrit.",
+   "caption": "Elles ont besoin d'un champignon",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     214,
+     230
+    ],
+    [
+     200,
+     150,
+     210
+    ]
+   ],
+   "emojis": [
+    [
+     "🌱",
+     330,
+     640,
+     360,
+     0.1
+    ],
+    [
+     "🍄",
+     760,
+     680,
+     360,
+     0.6
+    ],
+    [
+     "🤝",
+     540,
+     990,
+     240,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Sans lui, presque aucune ne pousse.",
+   "caption": "Sans lui : presque rien ne pousse",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     214,
+     230
+    ],
+    [
+     200,
+     150,
+     210
+    ]
+   ],
+   "emojis": [
+    [
+     "🚫",
+     540,
+     580,
+     480,
+     0.1
+    ],
+    [
+     "🌸",
+     540,
+     980,
+     200,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Abonne-toi pour le secret numéro cinq.",
+   "caption": "Abonne-toi : secret n°5 demain",
+   "visual": "cta",
+   "bg": [
+    [
+     255,
+     224,
+     170
+    ],
+    [
+     236,
+     170,
+     96
+    ]
+   ]
+  }
+ ]
+}

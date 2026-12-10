@@ -1,0 +1,183 @@
+{
+ "channel": "Mini Agronome",
+ "voice": "ff_siwis",
+ "speed": 0.98,
+ "title_yt": "Cette graine pèse jusqu'à 20 kg ! #shorts",
+ "description": "Le coco de mer, des Seychelles, produit la plus grosse graine du monde.",
+ "scenes": [
+  {
+   "text": "Quelle est la plus grosse graine du monde ?",
+   "caption": "La plus grosse graine ?",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     236,
+     170
+    ],
+    [
+     120,
+     200,
+     170
+    ]
+   ],
+   "emojis": [
+    [
+     "❓",
+     540,
+     560,
+     520,
+     0.1
+    ],
+    [
+     "🌰",
+     250,
+     950,
+     180,
+     0.5
+    ],
+    [
+     "🥥",
+     800,
+     950,
+     260,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "C'est le coco de mer, un palmier des îles Seychelles.",
+   "caption": "Le coco de mer",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     236,
+     170
+    ],
+    [
+     120,
+     200,
+     170
+    ]
+   ],
+   "emojis": [
+    [
+     "🌴",
+     540,
+     560,
+     560,
+     0.1
+    ],
+    [
+     "🏝️",
+     540,
+     980,
+     300,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Sa graine peut peser jusqu'à vingt kilos.",
+   "caption": "Jusqu'à 20 kg",
+   "visual": "bignum",
+   "bg": [
+    [
+     255,
+     236,
+     170
+    ],
+    [
+     120,
+     200,
+     170
+    ]
+   ],
+   "num": {
+    "to": 20,
+    "suffix": "kilos",
+    "emoji": "🥥"
+   }
+  },
+  {
+   "text": "C'est plus lourd qu'une bouteille de gaz de butane.",
+   "caption": "Plus lourd qu'une bonbonne de gaz",
+   "visual": "emojis",
+   "bg": [
+    [
+     255,
+     236,
+     170
+    ],
+    [
+     120,
+     200,
+     170
+    ]
+   ],
+   "emojis": [
+    [
+     "🥥",
+     300,
+     600,
+     420,
+     0.1
+    ],
+    [
+     "⚖️",
+     540,
+     950,
+     260,
+     0.5
+    ],
+    [
+     "🧯",
+     800,
+     600,
+     320,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Et il lui faut jusqu'à sept ans pour mûrir.",
+   "caption": "Jusqu'à 7 ans pour mûrir",
+   "visual": "bignum",
+   "bg": [
+    [
+     255,
+     236,
+     170
+    ],
+    [
+     120,
+     200,
+     170
+    ]
+   ],
+   "num": {
+    "to": 7,
+    "suffix": "ans de patience",
+    "emoji": "⏳"
+   }
+  },
+  {
+   "text": "Abonne-toi pour le secret numéro quatre.",
+   "caption": "Abonne-toi : secret n°4 demain",
+   "visual": "cta",
+   "bg": [
+    [
+     255,
+     224,
+     170
+    ],
+    [
+     236,
+     170,
+     96
+    ]
+   ]
+  }
+ ]
+}

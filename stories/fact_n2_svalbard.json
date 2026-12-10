@@ -1,0 +1,216 @@
+{
+ "channel": "Mini Agronome",
+ "voice": "ff_siwis",
+ "speed": 0.98,
+ "title_yt": "Ce coffre-fort cache 1 million de graines sous la glace #shorts",
+ "description": "La Réserve mondiale de semences du Svalbard, en Norvège, conserve des échantillons de graines du monde entier à -18 °C, dans la montagne.",
+ "scenes": [
+  {
+   "text": "Il existe un coffre-fort pour les graines.",
+   "caption": "Un coffre-fort pour graines",
+   "visual": "emojis",
+   "bg": [
+    [
+     190,
+     225,
+     255
+    ],
+    [
+     120,
+     160,
+     215
+    ]
+   ],
+   "emojis": [
+    [
+     "🏔️",
+     540,
+     520,
+     520,
+     0.1
+    ],
+    [
+     "🔒",
+     540,
+     900,
+     260,
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Il est creusé dans une montagne gelée, au Svalbard, en Norvège.",
+   "caption": "Svalbard, Norvège",
+   "visual": "emojis",
+   "bg": [
+    [
+     190,
+     225,
+     255
+    ],
+    [
+     120,
+     160,
+     215
+    ]
+   ],
+   "emojis": [
+    [
+     "❄️",
+     250,
+     420,
+     200,
+     0.1
+    ],
+    [
+     "🧊",
+     830,
+     500,
+     220,
+     0.4
+    ],
+    [
+     "🏔️",
+     540,
+     760,
+     520,
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Il garde plus d'un million d'échantillons de graines, venus du monde entier.",
+   "caption": "+1 million d'échantillons",
+   "visual": "bignum",
+   "bg": [
+    [
+     190,
+     225,
+     255
+    ],
+    [
+     120,
+     160,
+     215
+    ]
+   ],
+   "num": {
+    "to": 1300000,
+    "suffix": "échantillons",
+    "emoji": "🌱"
+   }
+  },
+  {
+   "text": "À moins dix-huit degrés, elles peuvent attendre très longtemps.",
+   "caption": "-18 °C",
+   "visual": "emojis",
+   "bg": [
+    [
+     190,
+     225,
+     255
+    ],
+    [
+     120,
+     160,
+     215
+    ]
+   ],
+   "emojis": [
+    [
+     "🥶",
+     540,
+     560,
+     420,
+     0.1
+    ],
+    [
+     "🌾",
+     260,
+     900,
+     220,
+     0.5
+    ],
+    [
+     "🌽",
+     540,
+     940,
+     220,
+     0.7
+    ],
+    [
+     "🌻",
+     820,
+     900,
+     220,
+     0.9
+    ]
+   ],
+   "big": "-18 °C"
+  },
+  {
+   "text": "C'est la sauvegarde de notre nourriture, si une banque de semences est détruite.",
+   "caption": "La sauvegarde de nos cultures",
+   "visual": "emojis",
+   "bg": [
+    [
+     190,
+     225,
+     255
+    ],
+    [
+     120,
+     160,
+     215
+    ]
+   ],
+   "emojis": [
+    [
+     "🛡️",
+     540,
+     560,
+     420,
+     0.1
+    ],
+    [
+     "🍚",
+     300,
+     930,
+     200,
+     0.6
+    ],
+    [
+     "🌾",
+     540,
+     960,
+     200,
+     0.8
+    ],
+    [
+     "🥔",
+     780,
+     930,
+     200,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Abonne-toi pour le secret numéro trois.",
+   "caption": "Abonne-toi : secret n°3 demain",
+   "visual": "cta",
+   "bg": [
+    [
+     255,
+     224,
+     170
+    ],
+    [
+     236,
+     170,
+     96
+    ]
+   ]
+  }
+ ]
+}

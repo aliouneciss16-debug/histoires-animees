@@ -14,7 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
 import sfx
@@ -439,6 +439,59 @@ def vis_cta2(f, A, t, dur):
     ImageDraw.Draw(f).text((540, 860), A.channel, font=font(True, 92), fill=(255, 255, 255), anchor="mm")
 
 
+
+# ---------- visuels génériques (emojis / gros chiffre) ----------
+_EF = None
+_EC = {}
+
+
+def emo(ch, size):
+    global _EF
+    k = (ch, int(size))
+    if k not in _EC:
+        if _EF is None:
+            _EF = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((80, 80), ch, font=_EF, embedded_color=True, anchor="mm")
+        im = im.crop(im.getbbox() or (0, 0, 160, 160))
+        r = size / max(im.size)
+        _EC[k] = im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+    return _EC[k]
+
+
+def put_emo(f, ch, cx, cy, size):
+    e = emo(ch, max(6, size))
+    f.paste(e, (int(cx - e.width / 2), int(cy - e.height / 2)), e)
+
+
+def vis_emojis(f, A, t, dur, sc):
+    """sc['emojis'] = [[emoji, x, y, taille, delai], ...]"""
+    for ch, x, y, size, dl in sc["emojis"]:
+        k = ease(seg(t, dl, dl + 0.45))
+        if k <= 0:
+            continue
+        bob = math.sin(t * 2.2 + x) * 8
+        put_emo(f, ch, x, y + bob + (1 - k) * 60, size * (0.4 + 0.6 * k) * (1 + 0.04 * math.sin(t * 5 + y)))
+    if sc.get("big"):
+        k = ease(seg(t, 0.3, 0.9))
+        ImageDraw.Draw(f).text((540, 960), sc["big"], font=font(True, 150), fill=(255, 255, 255),
+                               stroke_width=10, stroke_fill=(30, 40, 60), anchor="mm")
+
+
+def vis_bignum(f, A, t, dur, sc):
+    """sc['num'] = {'to': 1300000, 'suffix': 'graines', 'emoji': '🌱'}"""
+    n = sc["num"]
+    k = ease(seg(t, 0.25, min(dur - 0.5, 2.6)))
+    v = int(n["to"] * k)
+    pulse = 1 + 0.03 * math.sin(t * 6)
+    put_emo(f, n.get("emoji", "🌱"), 540, 420 - abs(math.sin(t * 3)) * 18, int(380 * pulse))
+    d = ImageDraw.Draw(f)
+    d.text((540, 800), f"{v:,}".replace(",", " "), font=font(True, 150 if len(str(n["to"])) < 8 else 124),
+           fill=(255, 255, 255), stroke_width=10, stroke_fill=(30, 40, 60), anchor="mm")
+    d.text((540, 960), n["suffix"], font=font(True, 70), fill=(255, 236, 160), stroke_width=6,
+           stroke_fill=(30, 40, 60), anchor="mm")
+
+
 VIS = {"counter_years": vis_counter_years, "masada": vis_masada, "drawer": vis_drawer,
        "sprout": vis_sprout, "palm": vis_palm, "dates": vis_dates, "cta": vis_cta,
        "s_earth": vis_s_earth, "s_jupiter": vis_s_jupiter, "s_sun": vis_s_sun, "s_fill": vis_s_fill,
@@ -475,7 +528,10 @@ def frame(story, idx, t, dur):
     sc = story["scenes"][idx]
     A.channel = story["channel"]
     f = A.bg(sc["bg"]).copy()
-    VIS[sc["visual"]](f, A, t, dur)
+    if sc["visual"] in ("emojis", "bignum"):
+        {"emojis": vis_emojis, "bignum": vis_bignum}[sc["visual"]](f, A, t, dur, sc)
+    else:
+        VIS[sc["visual"]](f, A, t, dur)
     tag = tag_overlay(story["channel"])
     f.paste(tag, (40, 70), tag)
     cap = caption_img(sc["caption"])
